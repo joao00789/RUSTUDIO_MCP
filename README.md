@@ -13,7 +13,7 @@ Claude ──HTTPS──> túnel (cloudflared) ──> este servidor ──> Rus
 ## Requisitos
 
 - Android com [Termux](https://termux.dev) e Node.js 18 ou mais novo
-- Rustudio instalado, com o MCP ligado
+- [Rustudio](https://github.com/GoyDevv/Rustudio-Android) instalado (repositório oficial), com o MCP ligado
 - Uma conta no Claude com conectores personalizados
 
 ## Instalação (só na primeira vez)
