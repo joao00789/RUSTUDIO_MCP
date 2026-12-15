@@ -138,6 +138,8 @@ node test/selftest.mjs
 
 ## Créditos
 
+O **Rustudio** é criação de **[@GoyDevv](https://github.com/GoyDevv)** — todos os créditos a ele pelo app. Repositório oficial: [GoyDevv/Rustudio-Android](https://github.com/GoyDevv/Rustudio-Android).
+
 Este servidor MCP foi criado por **[@joao00789](https://github.com/joao00789)**.
 
 Se for postar sobre ele — vídeo, post, tutorial, divulgação, o que for — **deixe os créditos para o criador**:
