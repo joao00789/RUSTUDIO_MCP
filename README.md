@@ -2,6 +2,8 @@
 
 Conecte o **Claude** ao **Rustudio** direto do seu celular Android e crie jogos conversando.
 
+> **Créditos obrigatórios:** se for postar sobre este servidor MCP (vídeo, post, tutorial, o que for), deixe os créditos para o criador: canal no YouTube **[@b13_coringaff](https://youtube.com/@b13_coringaff)** e GitHub **[@joao00789](https://github.com/joao00789)**.
+
 Servidor MCP (Streamable HTTP), sem dependências, que fica na frente do MCP local do Rustudio.
 
 ```
@@ -133,6 +135,15 @@ Todas as do Rustudio (`get_tree`, `run_luau` e outras), mais `rustudio_status`, 
 ```bash
 node test/selftest.mjs
 ```
+
+## Créditos
+
+Este servidor MCP foi criado por **[@joao00789](https://github.com/joao00789)**.
+
+Se for postar sobre ele — vídeo, post, tutorial, divulgação, o que for — **deixe os créditos para o criador**:
+
+- Canal no YouTube: **[@b13_coringaff](https://youtube.com/@b13_coringaff)**
+- GitHub: **[@joao00789](https://github.com/joao00789)**
 
 ## Licença
 
