@@ -1,0 +1,105 @@
+# RUSTUDIO_MCP
+
+Conecte o **Claude** ao **Rustudio** direto do seu celular Android e crie jogos conversando.
+
+Servidor MCP (Streamable HTTP), sem dependências, que fica na frente do MCP local do Rustudio.
+
+```
+Claude ──HTTPS──> túnel (cloudflared) ──> este servidor ──> Rustudio (127.0.0.1:44755)
+```
+
+## Requisitos
+
+- Android com [Termux](https://termux.dev) e Node.js 18 ou mais novo
+- Rustudio instalado, com o MCP ligado
+- Uma conta no Claude com conectores personalizados
+
+## Instalação (só na primeira vez)
+
+```bash
+pkg update
+pkg install git nodejs cloudflared
+git clone https://github.com/joao00789/RUSTUDIO_MCP.git ~/RUSTUDIO_MCP
+```
+
+## Como usar
+
+**1.** No Rustudio, abra um projeto e toque no ícone do MCP na barra superior para abrir o painel **MCP Studio Bridge**:
+
+![Abrindo o painel MCP no Rustudio](imagens/abrir-painel-mcp.jpg)
+
+**2.** No painel, entre na aba **Settings**:
+
+![Aba Settings do MCP Studio Bridge](imagens/aba-settings.jpg)
+
+**3.** Role até **Bearer Token** e toque em **Copy** para copiar o token (deixe o **Required** ligado):
+
+![Copiando o Bearer Token](imagens/copiar-token.jpg)
+
+> Nas imagens o token aparece mascarado. Nunca mostre nem compartilhe o seu token de verdade: quem tiver ele controla o seu projeto.
+
+**4.** No Termux, inicie o servidor colando o token copiado:
+
+```bash
+termux-wake-lock
+cd ~/RUSTUDIO_MCP
+HOST=127.0.0.1 RUSTUDIO_TOKEN=COLE_O_TOKEN node server.mjs
+```
+
+**5.** Abra outra sessão do Termux (**New session**) e inicie o túnel:
+
+```bash
+cloudflared tunnel --url http://127.0.0.1:8787
+```
+
+**6.** No Claude, vá em **Configurações → Conectores → Adicionar conector personalizado** e use:
+
+```
+https://SEU-ENDERECO.trycloudflare.com/mcp/SUA_CHAVE
+```
+
+A chave aparece na tela do servidor. Para testar, peça ao Claude: “use rustudio_status”.
+
+> O endereço `trycloudflare.com` muda a cada vez que o túnel reinicia. A chave continua a mesma.
+> Para um endereço fixo, use um [túnel nomeado](https://developers.cloudflare.com/cloudflare-one/connections/connect-apps) com domínio próprio.
+
+## Configuração
+
+| Variável | Padrão | Para quê |
+| --- | --- | --- |
+| `RUSTUDIO_TOKEN` | lido do `mcp.json`, se acessível | token do Rustudio |
+| `RUSTUDIO_PORT` | porta da janela aberta ou 44755 | porta do MCP do Rustudio |
+| `RUSTUDIO_CONFIG` | `~/.config/rustudio/mcp.json` | local do `mcp.json` |
+| `PORT` | 8787 | porta deste servidor |
+| `HOST` | 0.0.0.0 | use `127.0.0.1` para não expor na rede Wi-Fi |
+| `MCP_KEY` | gerada e salva | segredo da URL pública |
+
+Para ver a chave: `node server.mjs --print-config`
+
+## Ferramentas
+
+Todas as do Rustudio (`get_tree`, `run_luau` e outras), mais `rustudio_status`, que informa se o Rustudio está respondendo.
+
+## Problemas comuns
+
+| Problema | Solução |
+| --- | --- |
+| Token recusado | Copie o token novamente no painel MCP |
+| Rustudio não responde | Abra o app, ligue o MCP e tire a restrição de bateria |
+| Claude não conecta | Confira se o túnel está rodando e se o endereço é o atual |
+
+## Segurança
+
+- A URL com a chave dá **controle do seu projeto**. Nunca publique nem compartilhe.
+- Nunca envie seu token ou chave para o GitHub.
+- Cada pessoa deve rodar o próprio servidor, com a própria chave.
+
+## Testes
+
+```bash
+node test/selftest.mjs
+```
+
+## Licença
+
+MIT
