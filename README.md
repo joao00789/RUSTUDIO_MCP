@@ -1,8 +1,12 @@
 # RUSTUDIO_MCP
 
-Conecte o **Claude** ao **Rustudio** direto do seu celular Android e crie jogos conversando.
-
+> **Créditos**
+> - **Rustudio**: criação de **[@GoyDevv](https://github.com/GoyDevv)** — todos os créditos a ele pelo app. Repositório oficial: [GoyDevv/Rustudio-Android](https://github.com/GoyDevv/Rustudio-Android)
+> - **Este servidor MCP**: criado por **[@joao00789](https://github.com/joao00789)**, canal no YouTube **[@b13_coringadas](https://youtube.com/@b13_coringadas)**
+>
 > **Créditos obrigatórios:** se for postar sobre este servidor MCP (vídeo, post, tutorial, o que for), deixe os créditos para o criador: canal no YouTube **[@b13_coringadas](https://youtube.com/@b13_coringadas)** e GitHub **[@joao00789](https://github.com/joao00789)**.
+
+Conecte o **Claude** ao **Rustudio** direto do seu celular Android e crie jogos conversando.
 
 Servidor MCP (Streamable HTTP), sem dependências, que fica na frente do MCP local do Rustudio.
 
