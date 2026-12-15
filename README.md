@@ -62,13 +62,37 @@ HOST=127.0.0.1 RUSTUDIO_TOKEN=COLE_O_TOKEN node server.mjs
 cloudflared tunnel --url http://127.0.0.1:8787
 ```
 
-**6.** No Claude, vá em **Configurações → Conectores → Adicionar conector personalizado** e use:
+**6.** No app do **Claude**, adicione o conector. Siga a sequência:
+
+Toque no menu no canto superior esquerdo:
+
+![Abrindo o menu do Claude](imagens/claude-1-menu.jpg)
+
+No menu, toque em **Conectores**:
+
+![Menu do Claude, opção Conectores](imagens/claude-2-conectores.jpg)
+
+Na tela de Conectores, toque no **+** no canto superior direito:
+
+![Tela de Conectores, botão +](imagens/claude-3-mais.jpg)
+
+Toque em **Adicionar conector personalizado**:
+
+![Opção Adicionar conector personalizado](imagens/claude-4-conector-personalizado.jpg)
+
+Em **URL do servidor**, cole o endereço do túnel com a sua chave e toque em **Continuar**:
 
 ```
 https://SEU-ENDERECO.trycloudflare.com/mcp/SUA_CHAVE
 ```
 
-A chave aparece na tela do servidor. Para testar, peça ao Claude: “use rustudio_status”.
+![Colando a URL do servidor](imagens/claude-5-url-servidor.jpg)
+
+Confira o nome **Rustudio**, deixe o método de login como **Sem login** e toque em **Adicionar**:
+
+![Confirmando o conector Rustudio](imagens/claude-6-adicionar.jpg)
+
+A chave aparece na tela do servidor no Termux. Para testar, peça ao Claude: “use rustudio_status”.
 
 > O endereço `trycloudflare.com` muda a cada vez que o túnel reinicia. A chave continua a mesma.
 > Para um endereço fixo, use um [túnel nomeado](https://developers.cloudflare.com/cloudflare-one/connections/connect-apps) com domínio próprio.
