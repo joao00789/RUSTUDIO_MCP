@@ -16,11 +16,21 @@ Claude ──HTTPS──> túnel (cloudflared) ──> este servidor ──> Rus
 
 ## Instalação (só na primeira vez)
 
+**1.** Baixe o **ZIP do repositório** no celular: neste repositório, toque em **Code → Download ZIP** (ou baixe direto por [este link](https://github.com/joao00789/RUSTUDIO_MCP/archive/refs/heads/main.zip)). O arquivo `RUSTUDIO_MCP-main.zip` vai para a pasta de Downloads.
+
+**2.** No Termux, instale o que precisa e **mande o zip para a home do Termux**, depois descompacte:
+
 ```bash
 pkg update
-pkg install git nodejs cloudflared
-git clone https://github.com/joao00789/RUSTUDIO_MCP.git ~/RUSTUDIO_MCP
+pkg install nodejs cloudflared unzip
+termux-setup-storage
+cp ~/storage/downloads/RUSTUDIO_MCP-main.zip ~/
+cd ~
+unzip RUSTUDIO_MCP-main.zip
 ```
+
+> O `termux-setup-storage` só precisa rodar na primeira vez: ele pede permissão para o Termux enxergar a pasta de Downloads do celular. Aceite a permissão.
+> Se o nome do zip baixado for outro (ex.: `RUSTUDIO_MCP-main (1).zip`), ajuste o nome no comando `cp`.
 
 ## Como usar
 
@@ -42,7 +52,7 @@ git clone https://github.com/joao00789/RUSTUDIO_MCP.git ~/RUSTUDIO_MCP
 
 ```bash
 termux-wake-lock
-cd ~/RUSTUDIO_MCP
+cd ~/RUSTUDIO_MCP-main
 HOST=127.0.0.1 RUSTUDIO_TOKEN=COLE_O_TOKEN node server.mjs
 ```
 
